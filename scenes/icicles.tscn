@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://djfu2deov7j8y"]
+
+[ext_resource type="Script" uid="uid://tj3viv3lrjlv" path="res://code/icicles.gd" id="1_b3tem"]
+[ext_resource type="Texture2D" uid="uid://tvmkr1fx22il" path="res://assets/icical.png" id="2_kdpey"]
+[ext_resource type="Texture2D" uid="uid://30diafms4ae5" path="res://assets/treea.png" id="3_dhhpc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rpb1b"]
+size = Vector2(20, 215)
+
+[node name="Node2D" type="Node2D" unique_id=967259174]
+script = ExtResource("1_b3tem")
+
+[node name="Topsical" type="StaticBody2D" parent="." unique_id=1371122354]
+position = Vector2(0, -310)
+
+[node name="Sprite2D" type="Sprite2D" parent="Topsical" unique_id=942033365]
+position = Vector2(22, 52.00002)
+scale = Vector2(1.34375, 3.3710935)
+texture = ExtResource("2_kdpey")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Topsical" unique_id=345888956]
+polygon = PackedVector2Array(-17, -143, 32, -143, 48, -89, 42, -28, 25, -8, 1, 194, -15, 61, -26, 66, -40, -59)
+
+[node name="Botomsical" type="StaticBody2D" parent="." unique_id=389788366]
+position = Vector2(0, 310)
+
+[node name="Sprite2D" type="Sprite2D" parent="Botomsical" unique_id=1033758244]
+position = Vector2(27, 10.875029)
+scale = Vector2(1.7265625, 3.7207034)
+texture = ExtResource("3_dhhpc")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Botomsical" unique_id=880391984]
+polygon = PackedVector2Array(0, -212, -50, 59, -49, 130, 61, 130, 58, 62)
+
+[node name="ScoreZone" type="Area2D" parent="." unique_id=1204578264]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ScoreZone" unique_id=88996384]
+position = Vector2(0, -9.5)
+shape = SubResource("RectangleShape2D_rpb1b")
+
+[connection signal="body_entered" from="ScoreZone" to="." method="_on_score_zone_body_entered"]
