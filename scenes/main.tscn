@@ -35,6 +35,7 @@ position = Vector2(301.5, 3.5)
 shape = SubResource("RectangleShape2D_0wfyh")
 
 [node name="Music" type="Node2D" parent="." unique_id=2058910847]
+z_index = 200
 script = ExtResource("3_sugp2")
 
 [node name="FileDialog" type="FileDialog" parent="Music" unique_id=117539008]

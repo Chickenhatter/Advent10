@@ -3,8 +3,6 @@
 [ext_resource type="Script" uid="uid://r0ldcgjg33qp" path="res://code/player.gd" id="1_3vyb7"]
 [ext_resource type="Texture2D" uid="uid://bc88mv4mixbws" path="res://icon.svg" id="2_g2els"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_7xrwy"]
-
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=309017848]
 motion_mode = 1
 script = ExtResource("1_3vyb7")
@@ -12,10 +10,10 @@ script = ExtResource("1_3vyb7")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1745068385]
 texture = ExtResource("2_g2els")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1662609421]
-shape = SubResource("RectangleShape2D_7xrwy")
-
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1800697015]
 offset = Vector2(300, 0)
 limit_top = 0
 limit_bottom = 640
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=413181010]
+polygon = PackedVector2Array(-3, -17, -25, -4, 17, 25, 12, -6, -1, -16)
