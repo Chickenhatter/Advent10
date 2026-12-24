@@ -34,7 +34,7 @@ repeat_times = 3
 position = Vector2(301.5, 3.5)
 shape = SubResource("RectangleShape2D_0wfyh")
 
-[node name="Music" type="Node" parent="." unique_id=1715621953]
+[node name="Music" type="Node2D" parent="." unique_id=2058910847]
 script = ExtResource("3_sugp2")
 
 [node name="FileDialog" type="FileDialog" parent="Music" unique_id=117539008]
@@ -45,11 +45,15 @@ access = 2
 filters = PackedStringArray("*.mp3")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Music" unique_id=1335790877]
+bus = &"Visual"
 
 [node name="Button" type="Button" parent="Music" unique_id=867445591]
-offset_right = 8.0
-offset_bottom = 8.0
+offset_right = 92.0
+offset_bottom = 31.0
+action_mode = 0
 text = "Select MP3"
+
+[node name="Node2D" type="Node2D" parent="Music" unique_id=1217533567]
 
 [connection signal="file_selected" from="Music/FileDialog" to="Music" method="_on_file_dialog_file_selected"]
 [connection signal="pressed" from="Music/Button" to="Music" method="_on_button_pressed"]
