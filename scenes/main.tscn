@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c0iehsbpgfb6m" path="res://code/main.gd" id="1_0wfyh"]
 [ext_resource type="PackedScene" uid="uid://b2eiy48658nx8" path="res://scenes/player.tscn" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://801n2okq4t67" path="res://code/music.gd" id="3_sugp2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0wfyh"]
 size = Vector2(1155, 27)
@@ -32,3 +33,23 @@ repeat_times = 3
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Borders" unique_id=507528612]
 position = Vector2(301.5, 3.5)
 shape = SubResource("RectangleShape2D_0wfyh")
+
+[node name="Music" type="Node" parent="." unique_id=1715621953]
+script = ExtResource("3_sugp2")
+
+[node name="FileDialog" type="FileDialog" parent="Music" unique_id=117539008]
+oversampling_override = 1.0
+title = "Open a File"
+file_mode = 0
+access = 2
+filters = PackedStringArray("*.mp3")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Music" unique_id=1335790877]
+
+[node name="Button" type="Button" parent="Music" unique_id=867445591]
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Select MP3"
+
+[connection signal="file_selected" from="Music/FileDialog" to="Music" method="_on_file_dialog_file_selected"]
+[connection signal="pressed" from="Music/Button" to="Music" method="_on_button_pressed"]

@@ -25,6 +25,7 @@ func _ready() -> void: #NEW
 
 func _process(delta: float) -> void:
 	borders.position.x = player.position.x
+	$Music/AudioStreamPlayer2D.position.x = player.position.x
 
 	#hide the "press space" message as soon as santa takes off (NEW)
 	if player.started and not game_over:

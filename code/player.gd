@@ -13,25 +13,42 @@ const FLAP_STRENGTH = -500.0
 #negative because UP is negative y in godot (i know, it's weird)
 
 var started = false
+var musicthere = false
+var paused = false
+var storey = 0
 #we're gonna wait for the very first jump before anything moves, so you have time to get ready
 
 var alive = true
 
 func _physics_process(delta: float) -> void:
+	if musicthere == false:
+		paused = true
+	else:
+		if Input.is_action_just_pressed('ui_x'):
+			if paused == false:
+				paused = true
+				storey = velocity.y
+			else:
+				paused = false
+				velocity.y = storey
 	if not alive:
 		return
 		#if we're dead, don't do anything at all
-
-	if Input.is_action_just_pressed("jump"):
-		velocity.y = FLAP_STRENGTH
-		started = true
+	if (musicthere == true) and (paused == false):
+		if Input.is_action_just_pressed("jump"):
+			velocity.y = FLAP_STRENGTH
+			started = true
 		#we SET the y velocity here instead of adding to it, so all of the jumps seem the same
 
 	if not started:
 		return
-
-	velocity.x = SPEED
-	velocity.y += GRAVITY * delta
+	if paused == false:
+		velocity.x = SPEED
+		velocity.y += GRAVITY * delta
+		storey = 0
+	else:
+		velocity.x = 0
+		velocity.y = 0
 	#gravity adds to our downwards speed every single frame
 	move_and_slide()
 
