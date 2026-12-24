@@ -11,6 +11,7 @@ const GRAVITY = 1500.0
 
 const FLAP_STRENGTH = -500.0
 #negative because UP is negative y in godot (i know, it's weird)
+var polypoints = [Vector2(0,0),Vector2(10,0),Vector2(0,10)]
 
 var started = false
 var musicthere = false

@@ -6,7 +6,7 @@ var bars = 32
 var step = 1152.0/bars
 var hrzstep = 9600/bars
 var barholder : Array[ColorRect]  = []
-
+var polypoints = []
 var spectrum = AudioEffectSpectrumAnalyzerInstance
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -27,7 +27,7 @@ func _ready() -> void:
 	for i in bars:
 		var bar = ColorRect.new()
 		bar.position = plyer.position
-		bar.rotation_degrees = (360.0/bars) * (i-1)
+		bar.rotation_degrees = (360.0/bars) * (i-1) -90
 		add_child(bar)
 		barholder.append(bar)
 
@@ -44,15 +44,18 @@ func _process(delta: float) -> void:
 		#le not mine
 		
 		var mag = spectrum.get_magnitude_for_frequency_range(i * hrzstep, (i + 1) * hrzstep).length()
-		var h = clamp(60 + linear_to_db(mag), 1, 60) * 4
+		var h = clamp(60 + linear_to_db(mag), 1, 60) * 8
 		var w = max(1.0, step * 0.75)
 		barholder[i].size = Vector2(w, h)
 		barholder[i].position.y = 0
 		barholder[i+bars].size = Vector2(w, h)
 		barholder[i+bars].position.y =  630
-		
+		h = clamp(60 + linear_to_db(mag), 1, 60) * 4
 		barholder[i+bars+bars].size = Vector2(w, h)
 		barholder[i+bars+bars].global_position = $"../Player".global_position
+		polypoints.append(Vector2(h * cos((i - 1) * (TAU / bars)),h * sin((i - 1) * (TAU / bars))))
+	$"../Player/CollisionPolygon2D".polygon = polypoints
+	polypoints.clear()
 
 
 func _on_button_pressed() -> void:

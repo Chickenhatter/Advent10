@@ -8,6 +8,7 @@ motion_mode = 1
 script = ExtResource("1_3vyb7")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1745068385]
+visible = false
 texture = ExtResource("2_g2els")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1800697015]
